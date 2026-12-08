@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PLAYER
+  GM
+}
+
+enum SecondaryResourceType {
+  MANA
+  ABILITY_POINTS
+}
+
+enum Attribute {
+  STR
+  VIG
+  AGI
+  INT
+  PRE
+}
+
+enum AbilityType {
+  ACTIVE
+  PASSIVE
+  SPECIAL
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  email        String      @unique
+  passwordHash String
+  role         Role        @default(PLAYER)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  characters   Character[]
+}
+
+model Character {
+  id                    String                @id @default(cuid())
+  userId                String
+  user                  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name                  String
+  avatarUrl             String?               @db.Text
+  origin                String                @default("Floresta Ancestral")
+  class                 String                @default("Guardião Silvestre")
+  race                  String                @default("Elfo da Mata")
+  level                 Int                   @default(1)
+  hpCurrent             Int                   @default(30)
+  hpMax                 Int                   @default(30)
+  manaCurrent           Int                   @default(20)
+  manaMax               Int                   @default(20)
+  secondaryResourceType SecondaryResourceType @default(MANA)
+  movement              String                @default("9m")
+  defense               Int                   @default(12)
+  str                   Int                   @default(10)
+  agi                   Int                   @default(10)
+  vig                   Int                   @default(10)
+  int                   Int                   @default(10)
+  pre                   Int                   @default(10)
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  skills                Skill[]
+  inventory             InventoryItem[]
+  abilities             Ability[]
+  spells                Spell[]
+
+  @@index([userId])
+}
+
+model Skill {
+  id          String    @id @default(cuid())
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  name        String
+  attribute   Attribute
+  value       Int       @default(0)
+
+  @@unique([characterId, name])
+  @@index([characterId])
+}
+
+model InventoryItem {
+  id          String    @id @default(cuid())
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  name        String
+  quantity    Int       @default(1)
+  description String    @default("")
+  weight      Float?
+  order       Int       @default(0)
+
+  @@index([characterId, order])
+}
+
+model Ability {
+  id             String      @id @default(cuid())
+  characterId    String
+  character      Character   @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  name           String
+  type           AbilityType @default(ACTIVE)
+  description    String      @default("")
+  cost           String      @default("Sem custo")
+  resourceCost   Int?
+  additionalInfo String?
+
+  @@index([characterId])
+}
+
+model Spell {
+  id             String    @id @default(cuid())
+  characterId    String
+  character      Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  name           String
+  category       String
+  description    String    @default("")
+  manaCost       Int       @default(1)
+  range          String    @default("9 metros")
+  duration       String    @default("Instantânea")
+  castingTime    String    @default("1 ação")
+  damageOrEffect String?
+
+  @@index([characterId])
+}

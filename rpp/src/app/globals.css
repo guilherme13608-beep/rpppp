@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    background-color: #0a1610;
+    color: #e8e2d5;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Barra de rolagem estilizada de pergaminho/madeira */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0c1711;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3d3324;
+    border-radius: 999px;
+    border: 1px solid #8c734b55;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5c4a2e;
+  }
+
+  /* Remover setas padrão de inputs numéricos para visual limpo de ficha */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .grimoire-panel {
+    @apply relative rounded-xl border border-[#8c734b]/55 bg-[#161f1a]/90 shadow-grimoire backdrop-blur-md;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(197, 160, 89, 0.06), transparent 55%),
+      linear-gradient(180deg, rgba(28, 39, 32, 0.45) 0%, rgba(16, 23, 19, 0.72) 100%);
+  }
+
+  .parchment-scroll {
+    @apply relative rounded-xl border border-[#8c734b]/60 bg-[#1c1914]/[0.92] shadow-grimoire backdrop-blur-md transition-all duration-200;
+    background-image:
+      radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 50%),
+      linear-gradient(160deg, rgba(35, 30, 22, 0.65) 0%, rgba(20, 22, 18, 0.88) 100%);
+  }
+
+  .grimoire-input {
+    @apply w-full rounded-lg border border-[#8c734b]/45 bg-[#0d1712]/80 px-3 py-2 text-[#e8e2d5] placeholder-[#8c8270]/70 transition-colors focus:border-[#d4af37] focus:bg-[#101e17] focus:outline-none focus:ring-1 focus:ring-[#d4af37]/40;
+  }
+
+  .grimoire-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#c5a059]/80 bg-gradient-to-b from-[#3d523c] to-[#223628] px-4 py-2 font-display text-sm font-semibold tracking-wide text-[#f4ead5] shadow-md transition-all hover:border-[#d4af37] hover:from-[#4a6548] hover:to-[#2a4231] hover:shadow-bronze-glow active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .grimoire-btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#d4af37]/80 bg-gradient-to-b from-[#8c6d32] to-[#5e461d] px-4 py-2 font-display text-sm font-semibold tracking-wide text-[#faf3e3] shadow-md transition-all hover:border-[#f0cf6b] hover:from-[#a3803c] hover:to-[#705524] hover:shadow-bronze-glow active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .grimoire-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#8c734b]/40 bg-[#121c16]/70 px-3 py-1.5 text-sm text-[#e8e2d5] transition-all hover:border-[#c5a059]/75 hover:bg-[#1c2b22] hover:text-[#f5ebd6];
+  }
+}
+
+/* Animações suaves para partículas da floresta encantada e brilho arcano */
+@keyframes firefly-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.15;
+  }
+  25% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -28px, 0) scale(1.15);
+    opacity: 0.45;
+  }
+  75% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(-12px, -52px, 0) scale(0.85);
+    opacity: 0.12;
+  }
+}
+
+@keyframes canopy-sway {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: translateX(0) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.26;
+    transform: translateX(14px) rotate(-12deg);
+  }
+}
+
+@keyframes mana-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  }
+  60% {
+    box-shadow: 0 0 22px 6px rgba(56, 189, 248, 0.32);
+  }
+  100% {
+    box-shadow: 0 0 14px rgba(42, 132, 180, 0.4);
+  }
+}
+
+@keyframes amber-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 162, 59, 0.62);
+  }
+  60% {
+    box-shadow: 0 0 22px 6px rgba(217, 162, 59, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 14px rgba(180, 120, 30, 0.4);
+  }
+}
+
+.animate-firefly {
+  animation-name: firefly-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.animate-canopy-beam {
+  animation: canopy-sway 14s ease-in-out infinite;
+}
+
+.animate-mana-pulse {
+  animation: mana-pulse 0.85s ease-out;
+}
+
+.animate-amber-pulse {
+  animation: amber-pulse 0.85s ease-out;
+}
